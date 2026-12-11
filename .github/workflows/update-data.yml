@@ -6,6 +6,7 @@ name: Update data and publish site
 on:
   schedule:
     - cron: "23 11 * * 1-5"   # 11:23 UTC = 6:23 a.m. New York in winter, 7:23 a.m. in summer
+    - cron: "47 16 * * 1-5"   # second try each weekday, 16:47 UTC, in case the morning run hit an outage
   push:
     branches: [main]
   workflow_dispatch:
@@ -39,12 +40,14 @@ jobs:
       - name: Fetch from ARAD, check, and build data.json
         env:
           ARAD_API_KEY: ${{ secrets.ARAD_API_KEY }}
+          LIVE_DATA_URL: https://ceezemacro.github.io/ceezemacro-data/data.json
         run: python arad_pipeline.py
 
       - name: Assemble the site
         run: |
           mkdir _site
-          cp index.html data.json _site/
+          cp *.html *.json _site/
+          if [ -d assets ]; then cp -r assets _site/; fi
 
       - uses: actions/configure-pages@v5
 
