@@ -19,6 +19,7 @@ import io
 import json
 import os
 import sys
+import time
 from datetime import datetime
 from getpass import getpass
 
@@ -69,12 +70,40 @@ TO_MILLIONS = 1e-6
 
 
 # ---- fetch -------------------------------------------------------------------------------
+class SourceUnavailable(Exception):
+    """ARAD could not be reached (an outage), as opposed to returning bad data."""
+
+
+RETRY_WAITS = [0, 60, 180, 300]          # seconds to wait before each attempt
+
+
+def get_with_retries(url, params):
+    """Try a few times, with growing waits, before deciding ARAD is down."""
+    last = None
+    for k, wait in enumerate(RETRY_WAITS, 1):
+        if wait:
+            print(f"  waiting {wait}s before attempt {k} of {len(RETRY_WAITS)}...")
+            time.sleep(wait)
+        try:
+            r = requests.get(url, params=params, timeout=(30, 300))   # 30s to connect, 300s to download
+        except requests.RequestException as e:
+            last = f"{e.__class__.__name__} (could not reach www.cnb.cz)"
+            print(f"  attempt {k}: {last}")
+            continue
+        if r.status_code in (429, 500, 502, 503, 504):
+            last = f"HTTP {r.status_code}"
+            print(f"  attempt {k}: ARAD returned {last}")
+            continue
+        return r
+    raise SourceUnavailable(last)
+
+
 def fetch(key):
     """One API call for all series. ARAD returns long-format text:
     indicator_id, snapshot_id, period (YYYYMMDD), value. We pivot it to one column per series."""
     params = dict(api_key=key, indicator_id_list=",".join(SERIES.values()), period_from=START,
                   delimiter="comma", decimal_separator="point", period_sort="asc")
-    r = requests.get(f"{BASE}/data", params=params, timeout=180)
+    r = get_with_retries(f"{BASE}/data", params)
     if r.status_code != 200:
         sys.exit(f"ARAD returned {r.status_code}: {r.text[:300]}")
     raw = pd.read_csv(io.StringIO(r.content.decode("cp1250")), dtype={"indicator_id": str, "period": str})
@@ -144,10 +173,37 @@ def build(wide):
     return data, errors, warnings, (ca_out, pi_out, rs_out, gold, dh_out)
 
 
+MAX_STALE_DAYS = 7      # after this many days without reaching ARAD, fail so GitHub emails you
+
+
+def keep_last_good(reason):
+    """ARAD is unreachable: re-use the data the live site already shows, so the rest of the site
+    (other country pages, page changes) can still be published. Bad data never gets this pass."""
+    url = os.environ.get("LIVE_DATA_URL")
+    if not url:
+        sys.exit(f"ARAD unreachable after {len(RETRY_WAITS)} attempts: {reason}")
+    try:
+        r = requests.get(url, timeout=60)
+        r.raise_for_status()
+        old = r.json()
+    except Exception as e:
+        sys.exit(f"ARAD unreachable ({reason}), and the live data.json could not be fetched either: {e}")
+    age = (datetime.now().date() - datetime.strptime(old["updated"], "%Y-%m-%d").date()).days
+    if age > MAX_STALE_DAYS:
+        sys.exit(f"ARAD unreachable ({reason}), and the site's data is now {age} days old. Check ARAD's status.")
+    with open(OUTPUT, "w") as f:
+        json.dump(old, f, separators=(",", ":"))
+    print(f"::warning::ARAD unreachable ({reason}). Re-published the live data from {old['updated']} ({age} day{"s" if age != 1 else ""} old).")
+
+
 def main():
     key = os.environ.get("ARAD_API_KEY") or getpass("ARAD API key: ").strip()
     print("Fetching from ARAD...")
-    wide = fetch(key)
+    try:
+        wide = fetch(key)
+    except SourceUnavailable as e:
+        keep_last_good(str(e))
+        return
     data, errors, warnings, (ca, pi, rs, gold, dh) = build(wide)
 
     print("Latest figures:")
