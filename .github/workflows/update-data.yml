@@ -1,0 +1,57 @@
+# Fetches fresh data from the CNB ARAD API and republishes the site.
+# Runs every weekday morning, whenever you change a file, and on demand
+# (Actions tab -> "Update data and publish site" -> "Run workflow").
+name: Update data and publish site
+
+on:
+  schedule:
+    - cron: "23 11 * * 1-5"   # 11:23 UTC = 6:23 a.m. New York in winter, 7:23 a.m. in summer
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Fetch from ARAD, check, and build data.json
+        env:
+          ARAD_API_KEY: ${{ secrets.ARAD_API_KEY }}
+        run: python arad_pipeline.py
+
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp index.html data.json _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publish to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
