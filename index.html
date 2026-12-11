@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEEzeMacro Data: Czechia</title>
+<meta name="description" content="Czech balance of payments, CNB reserves and gold, and who holds Czech government debt. Charts updated automatically from the CNB ARAD API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f131a);--ink:light-dark(#121519,#eceff3);--mut:light-dark(#5a626e,#9ba4b1);--line:light-dark(#e6e9ee,#262c36);--axis:light-dark(#b9bfc8,#4b525e);--shade:light-dark(#eef2f8,#18202c);--brand:light-dark(#11457e,#6f9fe0);--mast:light-dark(#11457e,#0b2a4d);--red:#d7141a;--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);--f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fc:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--fc);font-weight:600;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--brand)}
+button{font:600 14px var(--f);color:var(--ink);background:var(--bg);border:1px solid var(--axis);border-radius:4px;min-height:36px;padding:0 12px;cursor:pointer}
+button:hover{background:var(--shade)}button:focus-visible,svg:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.mast{background:var(--mast);color:#fff;padding-block:0}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;min-height:56px}
+.logo{font:600 20px var(--fc);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.logo span{font-weight:400;opacity:.75}
+.mast nav{display:flex;flex-wrap:wrap;gap:2px 20px}
+.mast nav a,.mast nav span{color:#fff;text-decoration:none;font-size:15px;padding:15px 0 13px;border-bottom:3px solid transparent}
+.mast nav a[aria-current]{border-color:var(--red);font-weight:600}
+.mast nav span{opacity:.55}
+.mast nav span small{font-size:13px}
+
+.hd{padding-bottom:12px}
+.hd h1{font-size:clamp(30px,4.4vw,46px);max-width:22ch}
+.lede{color:var(--mut);margin:10px 0 0;max-width:70ch}
+.proto{font-size:13px;color:var(--mut);margin:6px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;margin-top:24px;border-top:1px solid var(--ink)}
+.tile{padding:12px 16px 14px 0;border-bottom:1px solid var(--line)}
+.tile+.tile{padding-left:16px;border-left:1px solid var(--line)}
+.tile .l{font-size:14px;color:var(--mut)}
+.tile .v{font:600 clamp(26px,3vw,34px)/1.1 var(--f);margin-top:4px;white-space:nowrap}
+.tile .v small{font-size:15px;font-weight:400;color:var(--mut);margin-left:4px}
+.tile .d{font-size:14px;color:var(--mut);margin-top:4px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px}
+.ctrl .grp{display:flex;gap:6px}
+.ctrl .lab{font-size:14px;color:var(--mut)}
+.jump{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+@media(max-width:600px){.tile+.tile{padding-left:0;border-left:0}.jump{margin-left:0}}
+
+.sec{padding-top:8px}
+.sec>.wrap>h2{font-size:clamp(24px,2.8vw,32px);padding-top:14px;border-top:1px solid var(--ink);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 40px;margin-top:18px}
+@media(min-width:900px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card h3{font-size:22px}
+.ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px}
+.sub{font-size:14px;color:var(--mut);margin:4px 0 0}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);margin:12px 0 4px;min-height:4px}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lg i.ln{height:2px;width:16px;border-radius:1px;vertical-align:4px}
+.fig{position:relative;height:300px}
+.fig.hero{height:clamp(320px,42vw,420px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px var(--f);fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg text.end{fill:var(--ink);font-weight:600}
+.tt{position:absolute;top:6px;z-index:2;background:var(--bg);border:1px solid var(--axis);border-radius:6px;padding:8px 10px;font-size:13px;pointer-events:none;box-shadow:0 2px 8px rgb(0 0 0/.12);min-width:150px}
+.tt b{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-bottom:4px}
+.tt div{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tt i{width:12px;height:2px;flex:none}
+.tt strong{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.tt span{color:var(--mut)}
+.src{font-size:13px;color:var(--mut);margin:8px 0 0}
+.tv summary{font-size:14px;cursor:pointer;margin-top:6px;color:var(--mut);min-height:32px;display:flex;align-items:center}
+.tv table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%}
+.tv th,.tv td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.tv th:first-child,.tv td:first-child{text-align:left}
+.tv th{font-weight:600;color:var(--mut)}
+
+.foot{border-top:1px solid var(--line);margin-top:24px;font-size:14px;color:var(--mut)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.err{margin-top:24px;padding:14px 16px;border:1px solid var(--axis);border-radius:6px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="band mast">
+  <div class="wrap">
+    <a class="logo" href="#top">CEEzeMacro <span>Data</span></a>
+    <nav aria-label="Countries">
+      <a href="#top" aria-current="page">Czechia</a>
+      <span>Poland <small>(soon)</small></span>
+      <span>Hungary <small>(soon)</small></span>
+      <span>Russia <small>(soon)</small></span>
+    </nav>
+  </div>
+</header>
+
+<section class="band hd" id="top">
+  <div class="wrap">
+    <h1 id="t-hero">Czechia: external accounts, reserves and government debt</h1>
+    <p class="lede">Balance of payments, CNB reserves and who holds government debt. <span id="asof"></span></p>
+    <p class="proto" id="upd">Updated automatically from the CNB ARAD API.</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="ctrl">
+      <span class="lab" id="rlab">Time range</span>
+      <div class="grp" role="group" aria-labelledby="rlab" id="range">
+        <button data-r="3">3Y</button><button data-r="5">5Y</button><button data-r="10" aria-pressed="true">10Y</button><button data-r="0">Max</button>
+      </div>
+      <nav class="jump" aria-label="Sections"><a href="#external">External accounts</a><a href="#reserves">Reserves and gold</a><a href="#debt">Government debt</a></nav>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="external">
+  <div class="wrap">
+    <h2>External accounts</h2>
+    <div class="grid">
+      <article class="card" data-c="ca">
+        <div class="ch"><div><h3 id="t-ca">Current account and its components</h3><p class="sub">Current account and components, rolling 12-month sum, CZK bn</p></div>
+          <div class="tools"><div class="grp tools" role="group" aria-label="Breakdown"><button data-m="sum" aria-pressed="true">Summary</button><button data-m="det">Detailed</button></div><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig hero"><svg tabindex="0" role="img" aria-label="Czech current account and components, rolling 12-month sum"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://www.cnb.cz/arad/" target="_blank" rel="noopener">CNB ARAD</a>; rolling 12-month sums, author's calculations. "Compensation and other primary" adds compensation of employees to other primary income. Below zero = deficit.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="pi">
+        <div class="ch"><div><h3 id="t-pi">Portfolio investment balance</h3><p class="sub">Financial account, portfolio investment balance, rolling 12-month sum, CZK bn</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Czech portfolio investment balance, rolling 12-month sum"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://www.cnb.cz/arad/" target="_blank" rel="noopener">CNB ARAD</a>; rolling 12-month sum, author's calculations. BPM6 sign: above zero = net outflow (residents' net purchases of foreign securities exceed foreigners' net purchases of Czech ones); below zero = net inflow. Shading: CNB EURCZK floor, Nov 2013 to Apr 2017.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="reserves">
+  <div class="wrap">
+    <h2>Reserves and gold</h2>
+    <div class="grid two">
+      <article class="card" data-c="res" style="grid-column:1/-1">
+        <div class="ch"><div><h3 id="t-res">Official reserve assets</h3><p class="sub">Official reserve assets by type, end-month, CZK bn</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="CNB official reserve assets by type"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://www.cnb.cz/arad/" target="_blank" rel="noopener">CNB ARAD</a>. Valued in CZK, so totals move with EURCZK and USDCZK as well as with CNB activity. In 2012 ARAD's components sum to slightly less than its total (gap up to CZK 9bn).</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="gshare">
+        <div class="ch"><div><h3 id="t-gshare">Gold as a share of reserves</h3><p class="sub">Gold as a share of official reserve assets, %</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Gold share of CNB reserves"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://www.cnb.cz/arad/" target="_blank" rel="noopener">CNB ARAD</a>; author's calculations. The share rises with both purchases and the gold price.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="gold">
+        <div class="ch"><div><h3 id="t-gold">CNB gold holdings</h3><p class="sub">Gold in reserve assets, millions of fine troy ounces</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="CNB gold holdings in millions of troy ounces"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://www.cnb.cz/arad/" target="_blank" rel="noopener">CNB ARAD</a>. Volume, so price moves are excluded.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="debt">
+  <div class="wrap">
+    <h2>Government debt</h2>
+    <div class="grid two">
+      <article class="card" data-c="debt">
+        <div class="ch"><div><h3 id="t-debt">Government debt securities by holder</h3><p class="sub">General government debt securities by holder, end-quarter, CZK bn</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Czech general government debt securities by holder"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://www.cnb.cz/arad/" target="_blank" rel="noopener">CNB ARAD</a>, financial accounts, stocks of debt securities issued by general government.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="fshare">
+        <div class="ch"><div><h3 id="t-fshare">Share held by non-residents</h3><p class="sub">Share held by non-residents, %</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Share of Czech government debt held by non-residents"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://www.cnb.cz/arad/" target="_blank" rel="noopener">CNB ARAD</a>; author's calculations. The 2017 peak reflects foreign buying of koruna bonds in bets on the end of the CNB's EURCZK floor in April 2017. Domestic holders account for the remainder.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <span>CEEzeMacro Data: macro and balance-of-payments charts for the CEE3 and Russia. Commentary at <a href="https://ceezemacro.substack.com/" target="_blank" rel="noopener">ceezemacro.substack.com</a>.</span>
+    <span>Data: <a href="https://www.cnb.cz/arad/" target="_blank" rel="noopener">CNB ARAD</a>. Transformations noted under each chart.</span>
+  </div>
+</footer>
+
+<script>
+(async () => {
+// ---- load the data file the pipeline writes ------------------------------------------
+let D;
+try {
+  const r = await fetch('data.json', {cache: 'no-store'});
+  if (!r.ok) throw new Error(r.status);
+  D = await r.json();
+} catch (err) {
+  document.getElementById('tiles').outerHTML = '<p class="err">The data could not be loaded right now. Please try again later.</p>';
+  return;
+}
+
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate = (d, q) => { const y = +d.slice(0,4), m = +d.slice(5,7); return q ? `${Math.ceil(m/3)}Q${String(y).slice(2)}` : `${MON[m-1]} ${y}`; };
+const num = (v, dp) => v == null ? '–' : (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: dp, maximumFractionDigits: dp});
+const signed = (v, dp) => (v > 0 ? '+' : '') + num(v, dp);
+const last = (a, back = 0) => a[a.length - 1 - back];
+const setText = (id, t) => { document.getElementById(id).textContent = t; };
+let range = 10, caMode = 'sum';
+
+const CA_SUM = [['goods','Goods','s1'],['services','Services','s2'],['primary','Primary income','s3'],['secondary','Secondary income','s4']];
+const CA_DET = [['goods','Goods','s1'],['services','Services','s2'],['di','Direct investment income','s3'],['pi','Portfolio investment income','s5'],['oi','Other investment income','s6'],['res','Reserve asset income','s7'],['othprim2','Compensation and other primary','s8'],['secondary','Secondary income','s4']];
+const CFG = {
+  ca:     {src:'ca', type:'bars', dp:1, unit:' bn', series:() => caMode === 'sum' ? CA_SUM : CA_DET, overlay:['net','Current account balance']},
+  pi:     {src:'pi', type:'line', dp:1, unit:' bn', zero:true, series:() => [['pi','Portfolio investment balance','brand']], bands:[['2013-11','2017-04','CNB EURCZK floor']]},
+  res:    {src:'res', type:'area', dp:0, unit:' bn', series:() => [['fx','Foreign currency','s1'],['gold','Gold','s2'],['sdr','SDRs','s3'],['imf','IMF reserve position','s4'],['other','Other reserve assets','s5']]},
+  gshare: {src:'res', type:'line', dp:1, unit:'%', zero:true, series:() => [['goldshare','Gold share of reserves','brand']]},
+  gold:   {src:'gold', type:'line', dp:2, unit:'m oz', zero:true, series:() => [['moz','Gold holdings','brand']]},
+  debt:   {src:'debt', type:'area', q:true, dp:0, unit:' bn', series:() => [['fin','Financial corporations','s1'],['hh','Households','s2'],['nfc','Non-financial corporations','s3'],['gg','General government','s4'],['row','Rest of the world','s5']]},
+  fshare: {src:'debt', type:'line', q:true, dp:1, unit:'%', zero:true, series:() => [['forshare','Foreign share','brand']]},
+};
+
+// ---- key figures, headlines and dates: all computed from the data, so they stay true as it updates
+{
+  const ca = D.ca, pi = D.pi, g = D.gold, dt = D.debt, rs = D.res;
+  const tiles = [
+    ['Current account, 12m sum', num(last(ca.net),1), 'CZK bn', `from ${signed(last(ca.net,12),1)}bn a year earlier`],
+    ['Portfolio investment, 12m sum', signed(last(pi.pi),1), 'CZK bn', `from ${signed(last(pi.pi,12),1)}bn; above zero = net outflow`],
+    ['CNB gold holdings', num(last(g.moz),2), 'm oz', `${signed((last(g.moz)/last(g.moz,12)-1)*100,0)}% in a year; ${num(last(rs.goldshare),1)}% of reserves`],
+    ['Government debt held abroad', num(last(dt.forshare),1), '%', `${signed(last(dt.forshare)-last(dt.forshare,4),1)}pp in a year; peak ${num(Math.max(...dt.forshare),1)}%`],
+  ];
+  document.getElementById('tiles').innerHTML = tiles.map(([l,v,u,d]) => `<div class="tile"><div class="l">${l}</div><div class="v">${v}<small>${u}</small></div><div class="d">${d}</div></div>`).join('');
+  setText('asof', `Latest: balance of payments ${fmtDate(last(ca.dates))}, reserves ${fmtDate(last(rs.dates))}, debt holders ${fmtDate(last(dt.dates), true)}.`);
+  const up = D.updated ? new Date(D.updated + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : null;
+  setText('upd', 'Updated automatically from the CNB ARAD API' + (up ? `; last checked ${up}.` : '.'));
+
+  const now = last(ca.net), yago = last(ca.net, 12);
+  setText('t-hero', now < 0
+    ? (yago >= 0 ? "Czechia's current account has slipped into deficit" : "Czechia's current account remains in deficit")
+    : (yago < 0 ? "Czechia's current account has returned to surplus" : "Czechia's current account remains in surplus"));
+  setText('t-ca', -last(ca.primary) > last(ca.goods)
+    ? 'Profit outflows to foreign owners now exceed the goods surplus'
+    : 'The goods surplus still covers profit outflows to foreign owners');
+  setText('t-pi', last(pi.pi) > 0
+    ? 'Portfolio flows show a net outflow over the past year'
+    : 'Portfolio flows show a net inflow over the past year');
+  setText('t-res', `Foreign currency makes up ${num(last(rs.fx) / last(rs.total) * 100, 0)}% of CZK ${num(last(rs.total) / 1000, 1)}tn in reserves`);
+  setText('t-gshare', `Gold is ${num(last(rs.goldshare),1)}% of reserves, up from ${num(rs.goldshare[0],1)}% in ${rs.dates[0].slice(0,4)}`);
+  const gx = last(g.moz) / g.moz[0];
+  setText('t-gold', gx >= 2
+    ? `Gold holdings are more than ${Math.floor(gx)} times their ${g.dates[0].slice(0,4)} level`
+    : `Gold holdings are ${num((gx - 1) * 100, 0)}% above their ${g.dates[0].slice(0,4)} level`);
+  setText('t-debt', `Domestic financial firms hold ${num(last(dt.fin) / last(dt.total) * 100, 0)}% of the debt`);
+  const pk = Math.max(...dt.forshare), pky = dt.dates[dt.forshare.indexOf(pk)].slice(0,4);
+  setText('t-fshare', `The foreign share is ${num(last(dt.forshare),1)}%, down from a ${num(pk,1)}% peak in ${pky}`);
+}
+
+function nice(lo, hi, n) {
+  if (lo === hi) hi = lo + 1;
+  const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw)), e = raw / mag;
+  const step = (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1) * mag;
+  const t = [];
+  for (let v = Math.floor(lo / step) * step; v <= Math.ceil(hi / step) * step + step / 2; v += step) t.push(+v.toFixed(10));
+  return {t, step};
+}
+
+const cards = [...document.querySelectorAll('.card')].map(el => ({el, cfg: CFG[el.dataset.c], svg: el.querySelector('svg'), tt: el.querySelector('.tt'), hi: null}));
+
+function slice(c) {
+  const src = D[c.src], all = src.dates;
+  let i0 = 0;
+  if (range) { const l = last(all), cut = (+l.slice(0,4) - range) + l.slice(4); const j = all.findIndex(d => d > cut); i0 = j < 0 ? 0 : j; }
+  return {src, i0, dates: all.slice(i0)};
+}
+
+function legend(cd) {
+  const c = cd.cfg, ser = c.series(), lg = cd.el.querySelector('.lg');
+  if (c.type === 'line' && ser.length === 1) { lg.innerHTML = ''; return; }
+  const key = c.type === 'line' ? 'ln' : '';
+  lg.innerHTML = (c.overlay ? `<span><i class="ln" style="background:var(--ink)"></i>${c.overlay[1]}</span>` : '') +
+    ser.map(([, l, col]) => `<span><i class="${key}" style="background:var(--${col})"></i>${l}</span>`).join('');
+}
+
+function draw(cd) {
+  const c = cd.cfg, s = cd.svg, W = s.clientWidth, H = s.clientHeight;
+  if (!W || !H) return;
+  const {src, i0, dates} = slice(c), n = dates.length, ser = c.series();
+  const g = (k, i) => src[k][i0 + i];
+  let lo = 0, hi = 0;
+  if (c.type === 'line' && !c.zero) { lo = Infinity; hi = -Infinity; }
+  for (let i = 0; i < n; i++) {
+    if (c.type === 'bars') {
+      let p = 0, m = 0;
+      for (const [k] of ser) { const v = g(k, i) || 0; if (v > 0) p += v; else m += v; }
+      const o = g(c.overlay[0], i);
+      lo = Math.min(lo, m, o); hi = Math.max(hi, p, o);
+    } else if (c.type === 'area') {
+      let t = 0; for (const [k] of ser) t += g(k, i) || 0; hi = Math.max(hi, t);
+    } else for (const [k] of ser) { const v = g(k, i); if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+  }
+  const narrow = W < 520, {t: tk, step} = nice(lo, hi, narrow ? 4 : 5), y0 = tk[0], y1 = last(tk);
+  const tdp = step < 1 ? (step < 0.1 ? 2 : 1) : 0;
+  const tl = tk.map(v => num(v, tdp) + (c.unit === '%' ? '%' : ''));
+  const L = Math.max(...tl.map(t => t.length)) * 7.4 + 12, R = c.type === 'line' ? 58 : 8, T = 12, B = 26;
+  const pw = W - L - R, ph = H - T - B, bw = pw / n;
+  const X = i => L + (i + 0.5) * bw, Y = v => T + (y1 - v) / (y1 - y0) * ph;
+  let o = '';
+  for (const [a, b, lab] of c.bands || []) {
+    let ia = dates.findIndex(d => d >= a), ib = dates.findIndex(d => d > b);
+    if (ia < 0 || (ib === 0)) continue; if (ib < 0) ib = n;
+    o += `<rect x="${L + ia * bw}" y="${T}" width="${(ib - ia) * bw}" height="${ph}" fill="var(--shade)"/>`;
+    if ((ib - ia) * bw > 120) o += `<text x="${L + ia * bw + 8}" y="${T + 18}">${lab}</text>`;
+  }
+  tk.forEach((v, j) => { o += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${tl[j]}</text>`; });
+  const per = c.q ? 4 : 12, fm = c.q ? '03' : '01';
+  const stepY = [1, 2, 5, 10].find(k => k * bw * per >= (narrow ? 40 : 52)) || 10;
+  dates.forEach((d, i) => {
+    if (d.slice(5) === fm && +d.slice(0, 4) % stepY === 0) {
+      const x = L + i * bw;
+      o += `<line x1="${x}" x2="${x}" y1="${T + ph}" y2="${T + ph + 5}" stroke="var(--axis)"/><text x="${x}" y="${H - 6}" text-anchor="middle">${narrow && stepY === 1 ? "'" + d.slice(2, 4) : d.slice(0, 4)}</text>`;
+    }
+  });
+  if (c.type === 'bars') {
+    const w = Math.min(24, bw > 4 ? bw - 1 : bw);
+    for (let i = 0; i < n; i++) {
+      let p = 0, m = 0;
+      for (const [k, , col] of ser) {
+        const v = g(k, i) || 0; if (!v) continue;
+        const a = v > 0 ? p : m, b = a + v; if (v > 0) p = b; else m = b;
+        const yt = Y(Math.max(a, b)), yb = Y(Math.min(a, b));
+        o += `<rect x="${X(i) - w / 2}" y="${yt}" width="${w}" height="${Math.max(0.6, yb - yt)}" fill="var(--${col})"/>`;
+      }
+    }
+    o += `<path d="${dates.map((_, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(g(c.overlay[0], i)).toFixed(1)).join('')}" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round"/>`;
+    o += `<path d="${dates.map((_, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(g(c.overlay[0], i)).toFixed(1)).join('')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+  } else if (c.type === 'area') {
+    const base = new Array(n).fill(0);
+    for (const [k, , col] of ser) {
+      const top = base.map((b, i) => b + (g(k, i) || 0));
+      let d = top.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join('');
+      for (let i = n - 1; i >= 0; i--) d += 'L' + X(i).toFixed(1) + ',' + Y(base[i]).toFixed(1);
+      o += `<path d="${d}Z" fill="var(--${col})" stroke="var(--bg)" stroke-width="1" stroke-linejoin="round"/>`;
+      top.forEach((v, i) => base[i] = v);
+    }
+  } else {
+    for (const [k, , col] of ser) {
+      o += `<path d="${dates.map((_, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(g(k, i)).toFixed(1)).join('')}" fill="none" stroke="var(--${col})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const v = g(k, n - 1);
+      o += `<circle cx="${X(n - 1)}" cy="${Y(v)}" r="4" fill="var(--${col})" stroke="var(--bg)" stroke-width="2"/><text class="end" x="${X(n - 1) + 8}" y="${Y(v) + 4}">${num(v, c.dp)}${c.unit === '%' ? '%' : ''}</text>`;
+    }
+  }
+  if (y0 < 0) o += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>`;
+  o += `<line class="xh" y1="${T}" y2="${T + ph}" stroke="var(--mut)" stroke-width="1" visibility="hidden"/>`;
+  s.innerHTML = o;
+  cd.geo = {L, bw, n, i0, dates, ser, X, W, src};
+  cd.xh = s.querySelector('.xh');
+  if (cd.hi != null) show(cd, cd.hi);
+}
+
+function show(cd, i) {
+  const {n, i0, dates, ser, X, W, src} = cd.geo, c = cd.cfg;
+  i = Math.max(0, Math.min(n - 1, i)); cd.hi = i;
+  const x = X(i);
+  cd.xh.setAttribute('x1', x); cd.xh.setAttribute('x2', x); cd.xh.setAttribute('visibility', 'visible');
+  const tt = cd.tt; tt.replaceChildren();
+  const h = document.createElement('b'); h.textContent = fmtDate(dates[i], c.q); tt.append(h);
+  const rows = (c.overlay ? [[c.overlay[0], c.overlay[1], 'ink']] : []).concat(ser);
+  for (const [k, l, col] of rows) {
+    const r = document.createElement('div'), key = document.createElement('i'), v = document.createElement('strong'), lab = document.createElement('span');
+    key.style.background = `var(--${col})`;
+    v.textContent = num(src[k][i0 + i], c.dp) + (c.unit === '%' ? '%' : '');
+    lab.textContent = l;
+    r.append(key, v, lab); tt.append(r);
+  }
+  tt.hidden = false;
+  const w = tt.offsetWidth;
+  tt.style.left = (x + 14 + w > W ? Math.max(0, x - 14 - w) : x + 14) + 'px';
+}
+function hide(cd) { cd.hi = null; cd.tt.hidden = true; if (cd.xh) cd.xh.setAttribute('visibility', 'hidden'); }
+
+function table(cd) {
+  const c = cd.cfg, {src, i0, dates} = slice(c), ser = c.series();
+  const cols = (c.overlay ? [[c.overlay[0], c.overlay[1]]] : []).concat(ser);
+  const unit = c.unit === '%' ? '%' : c.unit.trim();
+  let h = `<table><thead><tr><th>Date</th>${cols.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>`;
+  for (let i = dates.length - 1; i >= Math.max(0, dates.length - 24); i--)
+    h += `<tr><td>${fmtDate(dates[i], c.q)}</td>${cols.map(([k]) => `<td>${num(src[k][i0 + i], c.dp)}</td>`).join('')}</tr>`;
+  cd.el.querySelector('.tv .scroll').innerHTML = h + `</tbody></table><p class="src">Latest 24 observations in the selected range, ${unit}. Copy CSV gives the full history.</p>`;
+}
+
+function csv(cd) {
+  const c = cd.cfg, src = D[c.src], ser = c.series();
+  const cols = (c.overlay ? [[c.overlay[0], c.overlay[1]]] : []).concat(ser);
+  return ['Date,' + cols.map(([, l]) => `"${l}"`).join(',')].concat(src.dates.map((d, i) => d + ',' + cols.map(([k]) => src[k][i] ?? '').join(','))).join('\n');
+}
+
+for (const cd of cards) {
+  legend(cd); table(cd);
+  const s = cd.svg;
+  s.addEventListener('pointermove', e => { if (!cd.geo) return; const r = s.getBoundingClientRect(); show(cd, Math.floor((e.clientX - r.left - cd.geo.L) / cd.geo.bw)); });
+  s.addEventListener('pointerleave', () => hide(cd));
+  s.addEventListener('focus', () => { if (cd.geo) show(cd, cd.geo.n - 1); });
+  s.addEventListener('blur', () => hide(cd));
+  s.addEventListener('keydown', e => {
+    if (!cd.geo || cd.hi == null) return;
+    const step = e.shiftKey ? 12 : 1;
+    if (e.key === 'ArrowLeft') { show(cd, cd.hi - step); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { show(cd, cd.hi + step); e.preventDefault(); }
+  });
+  const cp = cd.el.querySelector('.cp');
+  cp.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(csv(cd)); cp.textContent = 'Copied'; }
+    catch (err) { cp.textContent = 'Copy blocked'; }
+    setTimeout(() => { cp.textContent = 'Copy CSV'; }, 1600);
+  });
+  const ro = new ResizeObserver(() => draw(cd)); ro.observe(s);
+}
+
+const caCard = cards.find(cd => cd.el.dataset.c === 'ca');
+for (const b of caCard.el.querySelectorAll('[data-m]')) b.addEventListener('click', () => {
+  caMode = b.dataset.m;
+  caCard.el.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  legend(caCard); table(caCard); draw(caCard);
+});
+for (const b of document.querySelectorAll('#range button')) b.addEventListener('click', () => {
+  range = +b.dataset.r;
+  document.querySelectorAll('#range button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  for (const cd of cards) { hide(cd); table(cd); draw(cd); }
+});
+})();
+</script>
+</body>
+</html>
