@@ -59,7 +59,8 @@ SOURCES = {
     "debt": dict(page="/statistical-topics/financial-accounts/financial-accounts-by-intitutional-sectors-_corporations_-general-government_-households_-non-profit-intitutions_-rest-of-the-world_/detailed-quarterly-time-series-by-sectors",
                  file="/timeseries/adossag_en.xlsx", pattern=r"adossag_en[^\"']*\.xlsx?"),
     "house": dict(page="/statistical-topics/prices_-exchange-rates/house-prices/statistical-release---mnb-house-price-index",
-                  file=None, pattern=r"MNB_house_price_index_(\d{4})Q(\d)[^\"']*\.xlsx"),
+                  file=None, pattern=r"MNB_house_price_index_(\d{4})Q(\d)[^\"']*\.xlsx",
+                  guess="/timeseries/MNB_house_price_index_{y}Q{q}.xlsx"),
 }
 # Which page sections each file feeds
 SECTIONS = {"cpi": ["cpi"], "main": ["gdp", "unemp"], "fx": ["fx"], "neer": ["reer"], "bop": ["ca"],
@@ -122,6 +123,25 @@ def find_on_page(src):
     return sorted(hits, key=rank)[-1]
 
 
+def looks_like_excel(b):
+    """True for .xlsx (a zip, starts PK) or old .xls (OLE2) files; False for an HTML error page."""
+    return len(b) > 1000 and (b[:2] == b"PK" or b[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")
+
+
+def guess_dated_file(src, today=None, back=8):
+    """Try the dated file name for the newest quarters first (e.g. 2026Q4, then 2026Q3, ...).
+    The MNB's page builds its download links with JavaScript, so they are not in the page's HTML."""
+    today = today or date.today()
+    y, q = today.year, (today.month - 1) // 3 + 1
+    for _ in range(back):
+        url = BASE + src["guess"].format(y=y, q=q)
+        r = http_get(url)                     # a network failure raises Unavailable and stops the search
+        if r.status_code == 200 and looks_like_excel(r.content):
+            return r.content, url
+        y, q = (y, q - 1) if q > 1 else (y - 1, 4)
+    raise Unavailable(f"no file at {src['guess']} for the last {back} quarters")
+
+
 def fetch_file(key, local_dir=None):
     src = SOURCES[key]
     if local_dir:                                         # testing / manual runs
@@ -132,12 +152,17 @@ def fetch_file(key, local_dir=None):
     url = BASE + src["file"] if src["file"] else None
     if url:
         r = http_get(url)
-        if r.status_code == 200 and len(r.content) > 1000:
+        if r.status_code == 200 and looks_like_excel(r.content):
             return r.content, url
+    if src.get("guess"):
+        try:
+            return guess_dated_file(src)
+        except Unavailable as e:
+            print(f"  {key}: {e}; looking on the publishing page instead")
     url = find_on_page(src)                               # renamed or dated file: look it up on its page
     r = http_get(url)
-    if r.status_code != 200:
-        raise Unavailable(f"{url}: HTTP {r.status_code}")
+    if r.status_code != 200 or not looks_like_excel(r.content):
+        raise Unavailable(f"{url}: HTTP {r.status_code}, not an Excel file")
     return r.content, url
 
 
