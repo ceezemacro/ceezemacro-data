@@ -9,9 +9,10 @@ Live at **https://ceezemacro.github.io/ceezemacro-data/**. Commentary at [ceezem
 |---|---|
 | `arad_pipeline.py` | Pulls 26 series from the CNB ARAD API, computes rolling 12-month sums and shares, checks that components add up to totals, and writes `data.json`. |
 | `index.html`, `hungary.html` | The country pages. Loads `data.json` and draws the charts; headlines and key figures are computed from the data, so they stay current. |
-| `.github/workflows/update-data.yml` | Runs the pipeline every weekday morning (and whenever a file changes), then publishes the page with fresh data to GitHub Pages. If a check fails, nothing is published and the site keeps its last good data. |
+| `.github/workflows/update-data.yml` | Runs both pipelines every weekday (twice) (and whenever a file changes), then publishes the page with fresh data to GitHub Pages. If a check fails, nothing is published and the site keeps its last good data. |
 | `assets/charts.js`, `assets/charts.css` | The chart engine and styles shared by every country page. |
-| `data_hu.json`, `build_data_hu.py` | Hungary's data, built for now from an MNB spreadsheet export (automation to follow). |
+| `hu_pipeline.py` | Downloads ten MNB statistics files, applies the Hungary page's calculations and checks, and writes `data_hu.json`. If a file is unavailable or fails a check, that section keeps the live site's data. |
+| `build_data_hu.py` | The earlier version that built `data_hu.json` from a hand-made spreadsheet export; kept for reference. |
 | `requirements.txt` | Python packages the pipeline needs. |
 
 The ARAD API key is stored as the repository secret `ARAD_API_KEY`. It is never in the code.

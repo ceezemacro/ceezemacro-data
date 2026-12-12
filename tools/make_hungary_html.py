@@ -94,7 +94,7 @@ html = f'''<!DOCTYPE html>
   <div class="wrap">
     <h1 id="t-hero">Hungary: inflation, the forint, reserves and government debt</h1>
     <p class="lede">Prices, growth, external accounts, MNB reserves and who holds the government's debt. <span id="asof"></span></p>
-    <p class="proto" id="upd" data-prefix="Built from MNB statistics; data last refreshed">Built from MNB statistics.</p>
+    <p class="proto" id="upd" data-prefix="Updated automatically from MNB statistics; last checked">Updated automatically from MNB statistics.</p>
     <div class="tiles" id="tiles"></div>
     <div class="ctrl">
       <span class="lab" id="rlab">Time range</span>
