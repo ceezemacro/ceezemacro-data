@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEEzeMacro Data: Hungary</title>
+<meta name="description" content="Hungarian inflation, growth, current account, forint, MNB reserves and gold, and who holds Hungarian government debt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/charts.css">
+</head>
+<body class="hu">
+<header class="band mast">
+  <div class="wrap">
+    <a class="logo" href="index.html">CEEzeMacro <span>Data</span></a>
+    <nav aria-label="Countries">
+      <a href="index.html">Czechia</a>
+      <span>Poland <small>(soon)</small></span>
+      <a href="hungary.html" aria-current="page">Hungary</a>
+      <span>Russia <small>(soon)</small></span>
+    </nav>
+  </div>
+</header>
+
+<section class="band hd" id="top">
+  <div class="wrap">
+    <h1 id="t-hero">Hungary: inflation, the forint, reserves and government debt</h1>
+    <p class="lede">Prices, growth, external accounts, MNB reserves and who holds the government's debt. <span id="asof"></span></p>
+    <p class="proto" id="upd" data-prefix="Built from MNB statistics; data last refreshed">Built from MNB statistics.</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="ctrl">
+      <span class="lab" id="rlab">Time range</span>
+      <div class="grp" role="group" aria-labelledby="rlab" id="range">
+        <button data-r="3">3Y</button><button data-r="5">5Y</button><button data-r="10" aria-pressed="true">10Y</button><button data-r="0">Max</button>
+      </div>
+      <nav class="jump" aria-label="Sections"><a href="#growth">Inflation and growth</a><a href="#external">External accounts</a><a href="#reserves">Reserves and gold</a><a href="#debt">Government debt</a></nav>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="growth">
+  <div class="wrap">
+    <h2>Inflation, growth and housing</h2>
+    <div class="grid two">
+      <article class="card wide" data-c="cpi">
+        <div class="ch"><div><h3 id="t-cpi">&nbsp;</h3><p class="sub">Contributions to annual CPI inflation, percentage points; line = headline inflation, %</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig hero"><svg tabindex="0" role="img" aria-label="Contributions to annual CPI inflation, percentage points; line = headline inflation, %"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a> (consumer price data from the Hungarian Central Statistical Office). Contributions are author's calculations: each group's annual inflation multiplied by its basket weight for that year. They approximate the headline rate; since 2015 the gap is usually under 0.1pp.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="cpil">
+        <div class="ch"><div><h3 id="t-cpil">&nbsp;</h3><p class="sub">Annual inflation by group, %</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Annual inflation by group, %"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a>. Market services exclude regulated prices; regulated prices are those set or capped by the state.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="gdp">
+        <div class="ch"><div><h3 id="t-gdp">&nbsp;</h3><p class="sub">Real GDP, change on the same quarter a year earlier, %</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Real GDP, change on the same quarter a year earlier, %"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a>, main economic and financial indicators (data from the Hungarian Central Statistical Office).</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="unemp">
+        <div class="ch"><div><h3 id="t-unemp">&nbsp;</h3><p class="sub">ILO unemployment rate, %</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="ILO unemployment rate, %"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a>, main economic and financial indicators (data from the Hungarian Central Statistical Office).</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="house">
+        <div class="ch"><div><h3 id="t-house">&nbsp;</h3><p class="sub">MNB house price index, deflated by consumer prices, 2001 Q1 = 100</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="MNB house price index, deflated by consumer prices, 2001 Q1 = 100"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a> House Price Index. Real terms: nominal prices deflated by the consumer price index. The MNB notes that recent data are revised in later releases.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="external">
+  <div class="wrap">
+    <h2>External accounts and the forint</h2>
+    <div class="grid two">
+      <article class="card wide" data-c="ca">
+        <div class="ch"><div><h3 id="t-ca">&nbsp;</h3><p class="sub">Current account balance, EUR bn: quarterly (bars) and rolling four-quarter sum (line)</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Current account balance, EUR bn: quarterly (bars) and rolling four-quarter sum (line)"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a> balance of payments (BPM6). Rolling four-quarter sum: author's calculation. Below zero = deficit.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="fx">
+        <div class="ch"><div><h3 id="t-fx">&nbsp;</h3><p class="sub">Forints per euro, monthly average</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Forints per euro, monthly average"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a>. A higher number means a weaker forint.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="reer">
+        <div class="ch"><div><h3 id="t-reer">&nbsp;</h3><p class="sub">Effective exchange rate indices of the forint, 2000 = 100</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Effective exchange rate indices of the forint, 2000 = 100"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a>. Nominal: against a basket of trading partners' currencies. Real: adjusted for relative consumer (CPI) or producer (PPI) prices. <span id="n-reer"></span></p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="reserves">
+  <div class="wrap">
+    <h2>Reserves and gold</h2>
+    <div class="grid two">
+      <article class="card" data-c="res">
+        <div class="ch"><div><h3 id="t-res">&nbsp;</h3><p class="sub">International reserves by type, end of month, EUR bn</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="International reserves by type, end of month, EUR bn"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a>, international reserves (IMF SDDS template). Valued in euros, so totals move with exchange rates and the gold price as well as with MNB activity.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="gshare">
+        <div class="ch"><div><h3 id="t-gshare">&nbsp;</h3><p class="sub">Gold as a share of international reserves, %</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Gold as a share of international reserves, %"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a>; author's calculations. The share rises with both purchases and the gold price.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="debt">
+  <div class="wrap">
+    <h2>Government debt</h2>
+    <div class="grid two">
+      <article class="card wide" data-c="cgd">
+        <div class="ch"><div><h3 id="t-cgd">&nbsp;</h3><p class="sub">Debt securities issued by central government, by holder, market value, end of month, HUF tn</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Debt securities issued by central government, by holder, market value, end of month, HUF tn"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a> securities statistics. Consolidated: excludes securities held by the government sector itself. "Households and firms" = households, non-profit institutions and non-financial corporations.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card wide" data-c="flow">
+        <div class="ch"><div><h3 id="t-flow">&nbsp;</h3><p class="sub">Net purchases of central government securities over the past 12 months, by holder, HUF tn; line = all holders</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Net purchases of central government securities over the past 12 months, by holder, HUF tn; line = all holders"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a> securities statistics, monthly transactions; rolling 12-month sums are author's calculations. Transactions are net purchases at market value and exclude price and exchange-rate effects, so they show who is actually buying. Below zero = net selling.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="shares">
+        <div class="ch"><div><h3 id="t-shares">&nbsp;</h3><p class="sub">Share of central government securities held by non-residents and by households, %</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="Share of central government securities held by non-residents and by households, %"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a>; author's calculations, as a share of the consolidated total.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+      <article class="card" data-c="ggd">
+        <div class="ch"><div><h3 id="t-ggd">&nbsp;</h3><p class="sub">General government (Maastricht) debt: share held abroad and share in foreign currency, %</p></div><div class="tools"><button class="cp">Copy CSV</button></div></div>
+        <div class="lg"></div>
+        <div class="fig"><svg tabindex="0" role="img" aria-label="General government (Maastricht) debt: share held abroad and share in foreign currency, %"></svg><div class="tt" hidden></div></div>
+        <p class="src">Source: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">MNB</a> financial accounts; consolidated debt at nominal value; author's calculations.</p>
+        <details class="tv"><summary>Table view</summary><div class="scroll"></div></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <span>CEEzeMacro Data: macro and balance-of-payments charts for the CEE3 and Russia. Commentary at <a href="https://ceezemacro.substack.com/" target="_blank" rel="noopener">ceezemacro.substack.com</a>.</span>
+    <span>Data: <a href="https://statisztika.mnb.hu/en" target="_blank" rel="noopener">Magyar Nemzeti Bank</a>. Transformations noted under each chart.</span>
+  </div>
+</footer>
+
+<script>
+// Hungary page: which data file, how each chart is drawn, and the data-driven headlines.
+const HOLDERS = [['nonres','Non-residents','s1'],['ci','Credit institutions and money market funds','s2'],['hh','Households and firms','s3'],['ofc','Other financial corporations','s4'],['cb','Central bank','s5']];
+const CPI_GROUPS = [['c_food','Food','s1'],['c_ind','Industrial goods','s2'],['c_mserv','Market services','s3'],['c_menergy','Market energy','s4'],['c_alc','Alcohol and tobacco','s5'],['c_fuel','Fuel','s6'],['c_reg','Regulated prices','s7']];
+window.PAGE = {
+  data: 'data_hu.json',
+  charts: {
+    cpi:    {src:'cpi', type:'bars', dp:1, unit:'%', series:CPI_GROUPS, overlay:['headline','Headline inflation']},
+    cpil:   {src:'cpi', type:'line', dp:1, unit:'%', zero:true, series:[['headline','Headline','brand'],['mserv','Market services','s3'],['food','Food','s1'],['ind','Industrial goods','s2'],['reg','Regulated prices','s7']]},
+    gdp:    {src:'gdp', type:'bars', q:true, dp:1, unit:'%', series:[['yoy','Real GDP, y/y','brand']]},
+    unemp:  {src:'unemp', type:'line', dp:1, unit:'%', zero:true, series:[['rate','Unemployment rate','brand']]},
+    house:  {src:'house', type:'line', q:true, dp:1, series:[['agg','Hungary','brand'],['bud','Budapest','s1'],['cities','Other towns and cities','s2'],['villages','Villages','s4']]},
+    ca:     {src:'ca', type:'bars', q:true, dp:2, unit:' bn', unitLabel:'EUR bn', series:[['q','Quarterly balance','s1']], overlay:['roll','Rolling four-quarter sum']},
+    fx:     {src:'fx', type:'line', dp:1, series:[['avg','EURHUF, monthly average','brand']]},
+    reer:   {src:'reer', type:'line', dp:1, series:[['neer','Nominal (NEER)','s1'],['reer_cpi','Real, CPI-based','s2'],['reer_ppi','Real, PPI-based','s3']]},
+    res:    {src:'res', type:'area', dp:1, unit:' bn', unitLabel:'EUR bn', series:[['fx','Foreign currency','s1'],['gold','Gold','s2'],['sdr','SDRs','s3'],['imf','IMF reserve position','s4'],['other','Other reserve assets','s5']]},
+    gshare: {src:'res', type:'line', dp:1, unit:'%', zero:true, series:[['goldshare','Gold share of reserves','brand']]},
+    cgd:    {src:'cgd', type:'area', dp:1, unit:' tn', unitLabel:'HUF tn', series:HOLDERS},
+    flow:   {src:'flow', type:'bars', dp:2, unit:' tn', unitLabel:'HUF tn', series:HOLDERS, overlay:['total','All holders']},
+    shares: {src:'cgd', type:'line', dp:1, unit:'%', zero:true, series:[['nonres_share','Non-residents','s1'],['hh_share','Households','s3']]},
+    ggd:    {src:'ggd', type:'line', q:true, dp:1, unit:'%', zero:true, series:[['foreign','Held abroad','s1'],['fxshare','In foreign currency','s2']]},
+  },
+  setup(D, {num, signed, last, fmtDate, setText, tilesHTML}) {
+    const c = D.cpi, ca = D.ca, rs = D.res, cg = D.cgd, gg = D.ggd, fx = D.fx, re = D.reer, ho = D.house;
+    tilesHTML([
+      ['Inflation, year on year', num(last(c.headline),1), '%', `from ${num(last(c.headline,12),1)}% a year earlier; services ${num(last(c.mserv),1)}%`],
+      ['Current account, 4-quarter sum', signed(last(ca.roll),1), 'EUR bn', `from ${signed(last(ca.roll,4),1)}bn a year earlier`],
+      ['Government securities held abroad', num(last(cg.nonres_share),1), '%', `${signed(last(cg.nonres_share)-last(cg.nonres_share,12),1)}pp in a year; households ${num(last(cg.hh_share),1)}%`],
+      ['International reserves', num(last(rs.total),1), 'EUR bn', `${num(last(rs.goldshare),1)}% held in gold`],
+    ]);
+    setText('asof', `Latest: CPI ${fmtDate(last(c.dates))}, current account ${fmtDate(last(ca.dates), true)}, reserves ${fmtDate(last(rs.dates))}, debt holders ${fmtDate(last(cg.dates))}.`);
+    setText('t-hero', `Hungarian inflation is ${num(last(c.headline),1)}%, with services prices up ${num(last(c.mserv),1)}%`);
+
+    // the group adding most to inflation, and the one pulling it down most
+    const names = {c_food:'food', c_ind:'industrial goods', c_mserv:'market services', c_menergy:'market energy', c_alc:'alcohol and tobacco', c_fuel:'fuel', c_reg:'regulated prices'};
+    const cs = Object.keys(names).map(k => [k, last(c[k])]).sort((a, b) => b[1] - a[1]);
+    const top = names[cs[0][0]], low = cs[cs.length - 1];
+    const cap = s => s[0].toUpperCase() + s.slice(1);
+    setText('t-cpi', `${cap(top)} ${top.endsWith('s') ? 'add' : 'adds'} the most to inflation` + (low[1] < 0 ? `, while ${names[low[0]]} ${names[low[0]].endsWith('s') ? 'pull' : 'pulls'} it down` : ''));
+    setText('t-cpil', `Market services inflation is ${num(last(c.mserv),1)}%, against ${num(last(c.headline),1)}% overall`);
+    const g = last(D.gdp.yoy);
+    setText('t-gdp', `GDP ${g >= 0 ? 'grew' : 'shrank'} ${num(Math.abs(g),1)}% on a year earlier in ${fmtDate(last(D.gdp.dates), true)}`);
+    const u = last(D.unemp.rate), u12 = last(D.unemp.rate, 12);
+    setText('t-unemp', `Unemployment is ${num(u,1)}%, ${Math.abs(u - u12) < 0.05 ? 'unchanged' : (u > u12 ? 'up' : 'down') + ' from ' + num(u12,1) + '%'} a year earlier`);
+    const hy = (last(ho.agg) / last(ho.agg, 4) - 1) * 100;
+    setText('t-house', `Real house prices are ${hy >= 0 ? 'up' : 'down'} ${num(Math.abs(hy),1)}% on a year earlier`);
+
+    const r = last(ca.roll);
+    setText('t-ca', `The current account shows a EUR ${num(Math.abs(r),1)}bn ${r >= 0 ? 'surplus' : 'deficit'} over the past four quarters`);
+    const fch = (last(fx.avg, 12) / last(fx.avg) - 1) * 100;      // change in the forint's value
+    setText('t-fx', `In ${fmtDate(last(fx.dates))}, the forint was ${num(Math.abs(fch),1)}% ${fch >= 0 ? 'stronger' : 'weaker'} against the euro than a year earlier`);
+    const up = D.neer_up_is_weaker, n0 = last(re.neer), r0 = last(re.reer_cpi);
+    const nomWeaker = up ? n0 > 100 : n0 < 100, realWeaker = up ? r0 > 100 : r0 < 100;
+    setText('t-reer', nomWeaker && !realWeaker ? 'The forint is weaker than in 2000 in nominal terms but stronger in real terms'
+      : !nomWeaker && realWeaker ? 'The forint is stronger than in 2000 in nominal terms but weaker in real terms'
+      : `The forint is ${nomWeaker ? 'weaker' : 'stronger'} than in 2000 in both nominal and real terms`);
+    setText('n-reer', up ? 'A higher index means a weaker forint.' : 'A higher index means a stronger forint.');
+
+    setText('t-res', `Reserves total EUR ${num(last(rs.total),1)}bn, ${num(last(rs.fx) / last(rs.total) * 100, 0)}% of it in foreign currency`);
+    setText('t-gshare', `Gold is ${num(last(rs.goldshare),1)}% of reserves, up from ${num(rs.goldshare[0],1)}% in ${rs.dates[0].slice(0,4)}`);
+    setText('t-cgd', `Central government securities total HUF ${num(last(cg.total),1)}tn at market value`);
+    // who bought the most, and who sold, over the past 12 months
+    const hn = {nonres:'Non-residents', ci:'Banks and money market funds', hh:'Households and firms', ofc:'Other financial firms', cb:'The central bank'};
+    const fl = Object.keys(hn).map(k => [k, last(D.flow[k])]).sort((a, b) => b[1] - a[1]);
+    const sold = fl.filter(([, v]) => v < 0);
+    setText('t-flow', `${hn[fl[0][0]]} bought a net HUF ${num(fl[0][1],1)}tn over the past year, the most of any group` +
+      (sold.length ? `; ${sold.map(([k]) => hn[k].replace(/^The /, 'the ')).join(' and ')} ${sold.length > 1 || hn[sold[0][0]].endsWith('s') ? 'were net sellers' : 'was a net seller'}` : ''));
+    setText('t-shares', `Non-residents hold ${num(last(cg.nonres_share),1)}% of central government securities; households ${num(last(cg.hh_share),1)}%`);
+    setText('t-ggd', `${num(last(gg.fxshare),0)}% of government debt is in foreign currency, and ${num(last(gg.foreign),0)}% is held abroad`);
+  },
+};
+
+</script>
+<script src="assets/charts.js"></script>
+</body>
+</html>
