@@ -43,6 +43,11 @@ jobs:
           LIVE_DATA_URL: https://ceezemacro.github.io/ceezemacro-data/data.json
         run: python arad_pipeline.py
 
+      - name: Fetch from the MNB, check, and build data_hu.json
+        env:
+          LIVE_DATA_HU_URL: https://ceezemacro.github.io/ceezemacro-data/data_hu.json
+        run: python hu_pipeline.py
+
       - name: Assemble the site
         run: |
           mkdir _site
